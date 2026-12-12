@@ -19,7 +19,7 @@ env:
   AWS_REGION: us-east-2
   REPOSITORY: variant-call
   JOB_DEFINITION: variant-call
-  QUEUE: binf6610-queue
+  QUEUE: atac-queue
 
 jobs:
   release:
