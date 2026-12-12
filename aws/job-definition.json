@@ -2,25 +2,38 @@
   "jobDefinitionName": "variant-call",
   "type": "container",
   "platformCapabilities": ["FARGATE"],
+  "parameters": {
+    "samplesheet": "s3://atac-platform-husky/variant-call/smoke/samplesheet.csv",
+    "outdir": "s3://atac-platform-husky/variant-call/runs/default/results",
+    "ref_name": "smoke.fa",
+    "threads": "2"
+  },
+  "timeout": {"attemptDurationSeconds": 7200},
   "containerProperties": {
-    "image": "<image>",
-    "command": ["bash", "/usr/local/bin/batch_run.sh"],
+    "image": "845958214184.dkr.ecr.us-east-2.amazonaws.com/variant-call@sha256:ed606c41b6a6757cf9f950c34fee32af29a0056ea925bf57a33c045be3d7e26e",
+    "command": [
+      "bash", "/usr/local/bin/batch_run.sh",
+      "--samplesheet", "Ref::samplesheet",
+      "--outdir", "Ref::outdir",
+      "--ref_name", "Ref::ref_name",
+      "--threads", "Ref::threads"
+    ],
     "resourceRequirements": [
       {"type": "VCPU", "value": "2"},
       {"type": "MEMORY", "value": "8192"}
     ],
-    "environment": [
-      {"name": "DATA", "value": "s3://binf6610-parasamhariasht/smoke"},
-      {"name": "RESULTS", "value": "s3://binf6610-parasamhariasht/results"},
-      {"name": "REF_NAME", "value": "smoke.fa"},
-      {"name": "REGION", "value": "smoke_1mb"},
-      {"name": "THREADS", "value": "2"},
-      {"name": "PIPELINE_VERSION", "value": "<version>"},
-      {"name": "GIT_SHA", "value": "<commit>"}
-    ],
-    "jobRoleArn": "arn:aws:iam::<account>:role/binf6610-batch-job",
-    "executionRoleArn": "arn:aws:iam::<account>:role/binf6610-batch-execution",
+    "ephemeralStorage": {"sizeInGiB": 30},
+    "jobRoleArn": "arn:aws:iam::845958214184:role/atac-batch-job-role",
+    "executionRoleArn": "arn:aws:iam::845958214184:role/atac-batch-execution-role",
     "networkConfiguration": {"assignPublicIp": "ENABLED"},
-    "runtimePlatform": {"cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX"}
+    "runtimePlatform": {"cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX"},
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/aws/batch/variant-call",
+        "awslogs-region": "us-east-2",
+        "awslogs-stream-prefix": "variant-call"
+      }
+    }
   }
 }
