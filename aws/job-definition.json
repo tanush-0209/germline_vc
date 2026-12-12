@@ -1,32 +1,57 @@
 {
   "jobDefinitionName": "variant-call",
   "type": "container",
-  "platformCapabilities": ["FARGATE"],
+  "platformCapabilities": [
+    "FARGATE"
+  ],
   "parameters": {
     "samplesheet": "s3://atac-platform-husky/variant-call/smoke/samplesheet.csv",
     "outdir": "s3://atac-platform-husky/variant-call/runs/default/results",
     "ref_name": "smoke.fa",
-    "threads": "2"
+    "threads": "2",
+    "region": "smoke_1mb"
   },
-  "timeout": {"attemptDurationSeconds": 7200},
+  "timeout": {
+    "attemptDurationSeconds": 7200
+  },
   "containerProperties": {
-    "image": "845958214184.dkr.ecr.us-east-2.amazonaws.com/variant-call@sha256:ed606c41b6a6757cf9f950c34fee32af29a0056ea925bf57a33c045be3d7e26e",
+    "image": "845958214184.dkr.ecr.us-east-2.amazonaws.com/variant-call@sha256:eaeea75730ee7c04575522a50608010f1842065ef5cf818d3269455c6a3ea25e",
     "command": [
-      "bash", "/usr/local/bin/batch_run.sh",
-      "--samplesheet", "Ref::samplesheet",
-      "--outdir", "Ref::outdir",
-      "--ref_name", "Ref::ref_name",
-      "--threads", "Ref::threads"
+      "bash",
+      "/usr/local/bin/batch_run.sh",
+      "--samplesheet",
+      "Ref::samplesheet",
+      "--outdir",
+      "Ref::outdir",
+      "--ref_name",
+      "Ref::ref_name",
+      "--threads",
+      "Ref::threads",
+      "--region",
+      "Ref::region"
     ],
     "resourceRequirements": [
-      {"type": "VCPU", "value": "2"},
-      {"type": "MEMORY", "value": "8192"}
+      {
+        "type": "VCPU",
+        "value": "2"
+      },
+      {
+        "type": "MEMORY",
+        "value": "8192"
+      }
     ],
-    "ephemeralStorage": {"sizeInGiB": 30},
+    "ephemeralStorage": {
+      "sizeInGiB": 30
+    },
     "jobRoleArn": "arn:aws:iam::845958214184:role/atac-batch-job-role",
     "executionRoleArn": "arn:aws:iam::845958214184:role/atac-batch-execution-role",
-    "networkConfiguration": {"assignPublicIp": "ENABLED"},
-    "runtimePlatform": {"cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX"},
+    "networkConfiguration": {
+      "assignPublicIp": "ENABLED"
+    },
+    "runtimePlatform": {
+      "cpuArchitecture": "X86_64",
+      "operatingSystemFamily": "LINUX"
+    },
     "logConfiguration": {
       "logDriver": "awslogs",
       "options": {

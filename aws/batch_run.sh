@@ -31,6 +31,7 @@ fi
 : "${RESULTS:?give --outdir, or set RESULTS}"
 : "${REF_NAME:=smoke.fa}"
 : "${THREADS:=2}"
+: "${REGION:=smoke_1mb}"
 
 job=${AWS_BATCH_JOB_ID:-local}
 work=$(mktemp -d /tmp/run.XXXXXX)
@@ -40,7 +41,8 @@ aws s3 cp "${DATA%/}/" "${work}/data/" --recursive --no-progress
 
 echo "[batch_run] 2/3 running the pipeline: SHEET=${SHEET_NAME} REF=${REF_NAME} REGION=${REGION:-unset} THREADS=${THREADS}"
 cd "${work}/data"
-REF="${work}/data/${REF_NAME}" bash /pipeline/run_pipeline.sh \
+REF="${work}/data/${REF_NAME}" REGION="${REGION}" THREADS="${THREADS}" \
+    bash /pipeline/run_pipeline.sh \
     --samplesheet "${SHEET_NAME}" --outdir "${work}/out"
 
 # With --outdir the caller already names the run's own folder, so nothing is
