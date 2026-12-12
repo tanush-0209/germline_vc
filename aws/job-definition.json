@@ -15,7 +15,7 @@
     "attemptDurationSeconds": 7200
   },
   "containerProperties": {
-    "image": "845958214184.dkr.ecr.us-east-2.amazonaws.com/variant-call@sha256:eaeea75730ee7c04575522a50608010f1842065ef5cf818d3269455c6a3ea25e",
+    "image": "<image>",
     "command": [
       "bash",
       "/usr/local/bin/batch_run.sh",
@@ -59,6 +59,16 @@
         "awslogs-region": "us-east-2",
         "awslogs-stream-prefix": "variant-call"
       }
-    }
+    },
+    "environment": [
+      {
+        "name": "PIPELINE_VERSION",
+        "value": "<version>"
+      },
+      {
+        "name": "GIT_SHA",
+        "value": "<commit>"
+      }
+    ]
   }
 }
